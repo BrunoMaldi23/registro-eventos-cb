@@ -1,0 +1,18 @@
+'use client';
+
+import { useState } from 'react';
+import { X } from 'lucide-react';
+import { useEventos } from '@/context/EventosContext';
+import type { ActividadEscolar } from '@/types/eventos';
+
+export function ModalCrearActividad({ onClose }: { onClose: () => void }) {
+  const { crearActividad } = useEventos();
+  const [error, setError] = useState('');
+  function guardar(form: FormData) {
+    const titulo = String(form.get('titulo') || '').trim(); const fecha = String(form.get('fecha') || ''); const hora = String(form.get('hora') || ''); const cupos = Number(form.get('cupos'));
+    if (!titulo || !fecha || !hora || cupos < 1) { setError('Completa el título, fecha, hora y un número de cupos válido.'); return; }
+    const actividad: ActividadEscolar = { id: crypto.randomUUID(), slug: `${titulo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-5)}`, titulo, descripcion: String(form.get('descripcion') || ''), fechaHora: `${new Date(`${fecha}T12:00:00`).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })} · ${hora} hrs`, lugar: String(form.get('lugar') || ''), cuposMaximos: cupos, requiereRut: form.get('rut') === 'on', diasRetencion: Number(form.get('retencion')) as 7 | 15 | 30 };
+    crearActividad(actividad); onClose();
+  }
+  return <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onMouseDown={e => { if(e.target===e.currentTarget) onClose(); }}><form action={guardar} className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl sm:p-8"><div className="mb-6 flex items-start justify-between"><div><span className="text-xs font-bold uppercase tracking-[.18em] text-cb-gold">Nueva actividad</span><h2 className="mt-2 text-2xl font-bold text-slate-900">Crear actividad escolar</h2></div><button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-slate-100" aria-label="Cerrar"><X size={20}/></button></div>{error && <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}<div className="grid gap-4 sm:grid-cols-2">{[['titulo','Título de la actividad','text'],['fecha','Fecha','date'],['hora','Hora','time'],['lugar','Lugar','text'],['cupos','Cupos máximos','number']].map(([name,label,type])=><label key={name} className={`${name==='titulo'||name==='lugar'?'sm:col-span-2':''} text-sm font-semibold text-slate-700`}>{label}<input required name={name} type={type} min={type==='number'?1:undefined} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 font-normal outline-none focus:border-cb-navy"/></label>)}<label className="text-sm font-semibold text-slate-700 sm:col-span-2">Descripción<textarea name="descripcion" rows={2} className="mt-1.5 w-full rounded-xl border border-slate-200 p-3 font-normal"/></label><label className="flex items-center gap-2 text-sm text-slate-700 sm:col-span-2"><input name="rut" type="checkbox" className="accent-cb-navy"/> Solicitar RUT (solo si emite certificado)</label><label className="text-sm font-semibold text-slate-700 sm:col-span-2">Retención automática post-evento<select name="retencion" className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-2.5 font-normal">{[7,15,30].map(d=><option key={d} value={d}>{d} días</option>)}</select></label></div><div className="mt-6 flex justify-end gap-3"><button type="button" onClick={onClose} className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold">Cancelar</button><button className="rounded-xl bg-cb-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-cb-navy-dark">Crear actividad</button></div></form></div>;
+}

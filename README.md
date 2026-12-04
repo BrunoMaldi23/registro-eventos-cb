@@ -1,34 +1,31 @@
 # Eventos y Asistencia Bautista
 
-Aplicación institucional del Colegio Bautista para actividades escolares. El repositorio contiene una interfaz Next.js en preparación; todavía no está habilitada para operar con familias ni con datos reales.
+Prototipo frontend del portal institucional del Colegio Bautista para revisar actividades, inscripciones, pases QR, asistencia y privacidad. Las pantallas y acciones interactivas están disponibles para validar el diseño y los flujos antes de conectar el backend.
 
-## Estado actual
+## Stack
 
-El proyecto es únicamente frontend. No contiene API, base de datos, autenticación, autorización, sesiones, tareas de retención ni canal backend para solicitudes de privacidad. Las rutas internas y el formulario público muestran un estado de acceso pendiente. La página de privacidad es un borrador que requiere revisión institucional. No se debe desplegar como sistema operativo ni recopilar información personal.
-
-Se retiraron los registros nominales ilustrativos y el almacenamiento de inscripciones en `localStorage`. Los cambios previos de prototipo no ofrecían persistencia compartida ni controles de acceso, por lo que sus métricas, exportación, escáner, comprobantes ARCO y supresión no representaban operaciones de servidor.
-
-## Stack inspeccionado
-
-- Next.js 16.5.0 con App Router y Cache Components.
-- React 19.3.1 y TypeScript estricto.
+- Next.js 16.5.0 App Router, React 19.3.1 y TypeScript estricto.
 - Tailwind CSS 4.3.3.
-- Dependencias disponibles: `qrcode`, `html5-qrcode` y `lucide-react`.
+- QR: `qrcode` para generar imágenes y `html5-qrcode` para lectura desde cámara.
+- Iconos: `lucide-react`.
 - Gestor de paquetes: npm (`package-lock.json`).
-- Despliegue referenciado: Vercel. No se encontró `vercel.json` ni configuración de entorno para servicios backend.
 
-## Rutas
+## Importante: prototipo
 
-| Ruta | Estado |
-| --- | --- |
-| `/` | Acceso pendiente: actividades requiere autenticación y backend. |
-| `/escaner` | Bloqueada hasta contar con autorización en servidor y validación de pases. |
-| `/evento/[slug]` | Inscripción deshabilitada; no envía ni conserva datos personales. |
-| `/privacidad` | Borrador institucional y estado del canal ARCO. |
+El aviso de prototipo aparece en las vistas. Los datos iniciales son ficticios y los cambios viven solo en memoria durante la sesión; al recargar la página se restablece la muestra. No ingresar información personal real ni usar los comprobantes QR como pases válidos.
 
-## Desarrollo local
+El proyecto aún no incluye API, base de datos, autenticación/autorización, persistencia institucional, proceso de retención/eliminación ni tramitación real de solicitudes de privacidad. El formulario de inscripción, el registro de asistencia y el formulario de derechos permiten revisar la interacción, pero no confirman operaciones institucionales.
 
-Requiere Node.js compatible con Next.js 16 y npm.
+## Rutas disponibles
+
+- `/`: actividades, resumen del evento, QR de difusión, inscritos, filtros y exportación de la muestra.
+- `/evento/[slug]`: formulario de demostración y pase QR de muestra.
+- `/escaner`: vista de portería, cámara, búsqueda y simulación de escaneo.
+- `/privacidad`: borrador de privacidad y formulario de demostración ARCO.
+
+## Desarrollo
+
+Requiere una versión de Node.js compatible con Next.js 16.
 
 ```bash
 npm ci
@@ -37,7 +34,7 @@ npm run dev
 
 Abrir <http://localhost:3000>.
 
-## Validación
+## Verificación
 
 ```bash
 npm run lint
@@ -45,20 +42,10 @@ npx tsc --noEmit
 npm run build
 ```
 
-No hay scripts de pruebas automatizadas configurados.
+No hay script de pruebas automatizadas configurado.
 
-## Pendiente antes de operación institucional
+## Próxima etapa: backend
 
-1. Acordar el proveedor de base de datos e identidad y configurar credenciales solo en el entorno seguro del despliegue. No se eligió ni aprovisionó un proveedor.
-2. Implementar API/acciones de servidor, autenticación institucional, roles, control de acceso por actividad, auditoría, validación y límites de abuso.
-3. Persistir actividades, inscripciones, consentimientos, pases y solicitudes ARCO exclusivamente en backend; aplicar transacciones para cupos y asistencia concurrente.
-4. Generar tokens opacos revocables y validar cada pase en servidor; el QR público solo debe enlazar al formulario.
-5. Implementar y probar el proceso backend de conservación, anonimización y eliminación; una fecha visible por sí sola no elimina datos.
-6. Validar con el Colegio responsable jurídico, finalidades, bases de licitud, destinatarios/proveedores, plazos, atención de derechos y tratamiento de datos de estudiantes. Incorporar el canal de contacto oficial y aprobar la política.
-7. Añadir pruebas de integración, autorización, privacidad y flujos móviles; configurar monitoreo, respaldo y gestión de incidentes.
+Antes de conectar datos reales, acordar el proveedor institucional de base de datos e identidad. El brief pide no aprovisionar un servicio arbitrariamente y no se encontraron credenciales ni configuración existente. Implementar después API de servidor, roles, validación y controles de abuso; transacciones para cupos y asistencia idempotente; pases opacos; solicitudes de privacidad con folio y acceso restringido; y una tarea backend verificable para retención y eliminación. No afirmar eliminación programada hasta que ese proceso exista.
 
-La Ley N.° 21.719 entró en vigor el 1 de diciembre de 2026. El contenido de privacidad de este proyecto no constituye una evaluación jurídica ni una declaración de cumplimiento.
-
-## Variables de entorno
-
-No se encontraron variables de entorno configuradas y no se requieren secretos para la interfaz bloqueada actual. Añadir variables al implementar servicios, usando `.env.example` con nombres y valores ficticios únicamente.
+La política de privacidad sigue siendo un borrador y requiere validación institucional y jurídica. No se ha desplegado desde esta sesión.

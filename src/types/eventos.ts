@@ -1,8 +1,10 @@
 export type EstadoAsistencia = 'preinscrito' | 'asistio';
-export type TipoSolicitudArco = 'acceso' | 'rectificacion' | 'eliminacion';
+export type EstadoActividad = 'borrador' | 'publicada' | 'finalizada' | 'archivada' | 'cancelada';
+export type TipoSolicitudArco = 'acceso' | 'rectificacion' | 'eliminacion' | 'oposicion' | 'portabilidad' | 'bloqueo';
 
 export interface ActividadEscolar {
   id: string;
+  fechaISO: string;
   slug: string;
   titulo: string;
   descripcion: string;
@@ -11,6 +13,8 @@ export interface ActividadEscolar {
   cuposMaximos: number;
   requiereRut: boolean;
   diasRetencion: 7 | 15 | 30;
+  estado: EstadoActividad;
+  inscripcionesAbiertas: boolean;
 }
 
 export interface AsistenteRegistrado {
